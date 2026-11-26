@@ -399,5 +399,5 @@
   ],
   "scope": "cross-branch Q-Qbar pair counted once; fixed pseudorapidities",
   "convergence_checks": false,
-  "approximation_checks": false
+  "approximation_checks": true
 }

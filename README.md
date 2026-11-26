@@ -258,13 +258,13 @@ The GBW analytic references are not used as references for MV targets.
 
 ### `RUN_APPROXIMATION_CHECKS=True` — Section 14
 
-Produces two additional percentage-difference plots:
+Produces two additional plots:
 
+- **Paper Eq. (A1):** $R_{x_t}(\tau)=\mathrm{TEEC}(x_{t,\max}=0.01)/\mathrm{TEEC}(x_{t,\max}=1)$, separately for the proton and each nuclear target, keeping the chosen parton kinematics fixed. The red curve is $p+p$; blue curves and shading show the nuclear geometry choices. Unity means the cut removes no weighted yield. These are unnormalized differential TEECs, with the same-target geometry factors cancelling in the ratio.
 - $100[R_{pA}^{\mathrm{exact}}/R_{pA}^{\mathrm{eik}}-1]$, keeping the main $x_t$ cut fixed.
-- $100[R_{pA}(x_{t,\max}=1)/R_{pA}(x_{t,\max}=0.01)-1]$, keeping the chosen parton kinematics fixed.
 
-The second comparison always uses **1 and 0.01**, independently of the main
-`xt_max`. For `MV`, it requires the `"freeze"` large-$x_t$ continuation. The section
+The small-$x$ comparison always uses **0.01 in the numerator and 1 in the
+denominator**, independently of the main `xt_max`. For `MV`, it requires the `"freeze"` large-$x_t$ continuation. The section
 also exports integrated comparison tables, including toy-PDF variations when the
 toy PDF is selected. Matching angular configurations are reused within the check.
 
@@ -331,7 +331,10 @@ or recorded plotting settings can produce a different hash. Check the printed
 
 Optional sensitivity figures use `teec_kinematics_comparison` and
 `teec_xt_max_comparison` stems, with corresponding CSV, JSON and replica files.
-`approximation_and_pdf_checks.csv` contains their integrated diagnostic table.
+The small-$x$ CSV contains `R_xt`, its numerical SEM and the two TEECs per target;
+the kinematics CSV retains percentage differences. Both use paired Sobol scrambles
+for numerical uncertainties, and central values are ratios of replica means.
+`approximation_and_pdf_checks.csv` contains the integrated diagnostic table.
 
 The blue shaded band spans the selected nuclear geometry choices in `C_VALUES`.
 It is not the numerical error band. Preserve the provenance and data files with
